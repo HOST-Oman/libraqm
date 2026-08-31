@@ -11,6 +11,13 @@ endif
 
 if sheenbidi.found()
     config_h.set('RAQM_SHEENBIDI', 1)
+    bidi_version = sheenbidi.version()
+else
+    bidi_version = fribidi.version()
+endif
+
+if bidi_version != '' and bidi_version != 'unknown' and bidi_version != 'undefined'
+    config_h.set_quoted('RAQM_BIDI_BUILD_VERSION', bidi_version)
 endif
 
 configure_file(output: 'config.h', configuration: config_h)

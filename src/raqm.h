@@ -219,6 +219,9 @@ raqm_version_atleast (unsigned int major,
                       unsigned int minor,
                       unsigned int micro);
 
+RAQM_API const char *
+raqm_bidi_engine_string (void);
+
 
 #ifdef __cplusplus
 }

@@ -39,6 +39,26 @@
 #include <fribidi.h>
 #endif
 
+#ifdef RAQM_SHEENBIDI
+# define RAQM_BIDI_NAME "SheenBidi"
+# ifdef SHEENBIDI_VERSION_STRING
+#  define RAQM_BIDI_VERSION SHEENBIDI_VERSION_STRING
+# endif
+#else
+# define RAQM_BIDI_NAME "FriBiDi"
+# define RAQM_BIDI_VERSION FRIBIDI_VERSION
+#endif
+
+#if !defined(RAQM_BIDI_VERSION) && defined(RAQM_BIDI_BUILD_VERSION)
+# define RAQM_BIDI_VERSION RAQM_BIDI_BUILD_VERSION
+#endif
+
+#ifdef RAQM_BIDI_VERSION
+# define RAQM_BIDI_ENGINE_STRING RAQM_BIDI_NAME " " RAQM_BIDI_VERSION
+#else
+# define RAQM_BIDI_ENGINE_STRING RAQM_BIDI_NAME
+#endif
+
 #include <hb.h>
 #include <hb-ft.h>
 
@@ -2896,6 +2916,23 @@ raqm_version_atleast (unsigned int major,
                       unsigned int micro)
 {
   return RAQM_VERSION_ATLEAST (major, minor, micro);
+}
+
+/**
+ * raqm_bidi_engine_string:
+ *
+ * Returns the Unicode bidirectional algorithm implementation that this
+ * copy of the library was built against.
+ *
+ * Return value: bidi engine name, optionally followed by its version, e.g.
+ * `"SheenBidi 2.9.0"` or `"FriBiDi"`.
+ *
+ * Since: 0.12
+ **/
+const char *
+raqm_bidi_engine_string (void)
+{
+  return RAQM_BIDI_ENGINE_STRING;
 }
 
 /**

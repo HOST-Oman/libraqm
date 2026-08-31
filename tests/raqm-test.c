@@ -163,6 +163,8 @@ main (int argc, char **argv)
 
   fprintf (stderr, "Raqm " RAQM_VERSION_STRING "\n");
 
+  fprintf (stderr, "Bidi engine: %s\n", raqm_bidi_engine_string ());
+
   raqm_version (&major, &minor, &micro);
 
   assert (major == RAQM_VERSION_MAJOR);

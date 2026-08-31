@@ -28,6 +28,7 @@ raqm_allowed_grapheme_boundary
 raqm_version
 raqm_version_atleast
 raqm_version_string
+raqm_bidi_engine_string
 RAQM_VERSION_ATLEAST
 RAQM_VERSION_MAJOR
 RAQM_VERSION_MICRO
