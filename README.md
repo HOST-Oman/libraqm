@@ -31,6 +31,10 @@ To install dependencies on Fedora:
 
     sudo dnf install freetype-devel harfbuzz-devel fribidi-devel meson gtk-doc
 
+To install dependencies on openSUSE:
+
+    sudo zypper install freetype2-devel harfbuzz-devel fribidi-devel meson gtk-doc
+
 To install dependencies on Ubuntu:
 
     sudo apt-get install libfreetype6-dev libharfbuzz-dev libfribidi-dev meson gtk-doc-tools
