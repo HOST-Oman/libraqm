@@ -295,8 +295,19 @@ _raqm_alloc_text(raqm_t *rq,
                  bool    need_utf8,
                  bool    need_utf16)
 {
-  /* Allocate contiguous memory block for texts and text_info */
-  size_t mem_size = (sizeof (uint32_t) + sizeof (_raqm_text_info)) * len;
+  /* Allocate a contiguous block for the codepoint array, per-codepoint
+   * metadata, and the optional UTF-8/UTF-16 copy.  text_info must be
+   * aligned; placing it immediately after an odd-length uint32_t array
+   * would only be 4-byte aligned. */
+  size_t text_bytes;
+  size_t info_align;
+  size_t info_offset;
+  size_t mem_size;
+
+  text_bytes = sizeof (uint32_t) * len;
+  info_align = _Alignof (_raqm_text_info);
+  info_offset = (text_bytes + info_align - 1) & ~(info_align - 1);
+  mem_size = info_offset + sizeof (_raqm_text_info) * len;
   if (need_utf8)
     mem_size += sizeof (char) * len;
   else if (need_utf16)
@@ -315,7 +326,7 @@ _raqm_alloc_text(raqm_t *rq,
     rq->text = new_mem;
   }
 
-  rq->text_info = (_raqm_text_info*)(rq->text + len);
+  rq->text_info = (_raqm_text_info*)((char *) rq->text + info_offset);
   rq->text_utf8 = need_utf8 ? (char*)(rq->text_info + len) : NULL;
   rq->text_utf16 = need_utf16 ? (uint16_t*)(rq->text_info + len) : NULL;
 
